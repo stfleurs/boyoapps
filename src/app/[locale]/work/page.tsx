@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { products } from "@/lib/products";
 import { AppIcon } from "@/components/AppIcon";
+import { getMigrationCopy, migrationCasePath } from "@/lib/migration";
 
 const productIcons: Record<string, string> = {
   "vendrex-pos": "/images/icons/vendrex-pos.webp",
@@ -46,6 +47,14 @@ export default async function Work({ params }: Props) {
       <p className="mt-4 max-w-2xl text-lg text-muted">
         {t("description")}
       </p>
+
+      <section className="mt-10 rounded-2xl border border-border bg-white p-6">
+        <h2 className="text-xl font-semibold text-primary">{getMigrationCopy(locale).caseTitle}</h2>
+        <p className="mt-2 text-muted">{getMigrationCopy(locale).caseDescription}</p>
+        <Link href={migrationCasePath} className="mt-4 inline-flex font-semibold text-accent underline underline-offset-4">
+          {getMigrationCopy(locale).readCase}
+        </Link>
+      </section>
 
       <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {products.map((product) => (

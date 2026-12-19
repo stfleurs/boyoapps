@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { migrationPath, migrationCasePath } from "@/lib/migration";
 
 export const dynamic = "force-static";
 
@@ -19,6 +20,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/services/saas-development/", lastModified: today, changeFrequency: "monthly" as const, priority: 0.8 },
     { path: "/custom-business-tools/", lastModified: today, changeFrequency: "monthly" as const, priority: 0.9 },
     { path: "/custom-business-tools/spreadsheet-replacement/", lastModified: today, changeFrequency: "monthly" as const, priority: 0.85 },
+    { path: migrationPath, changeFrequency: "monthly" as const, priority: 0.8 },
+    { path: migrationCasePath, changeFrequency: "monthly" as const, priority: 0.7 },
     { path: "/work/", lastModified: today, changeFrequency: "monthly" as const, priority: 0.9 },
     { path: "/work/vendrex-pos/", lastModified: today, changeFrequency: "monthly" as const, priority: 0.9 },
     { path: "/work/tally-cart/", lastModified: today, changeFrequency: "monthly" as const, priority: 0.85 },
@@ -38,7 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return routes.flatMap((route) =>
     locales.map((locale) => ({
       url: `${baseUrl}/${locale}${route.path}`,
-      lastModified: route.lastModified,
+      ...("lastModified" in route ? { lastModified: route.lastModified } : {}),
       changeFrequency: route.changeFrequency,
       priority: route.priority,
     }))
