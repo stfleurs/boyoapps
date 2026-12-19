@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { CTA } from "@/components/CTA";
-import { siteConfig, buildAlternates } from "@/lib/metadata";
+import { buildPageMetadata } from "@/lib/metadata";
+import { getLeadSeo } from "@/lib/lead-seo";
 import Script from "next/script";
 
 const path = "/services/saas-development/";
@@ -24,28 +25,15 @@ type Props = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   setRequestLocale(locale);
-  return {
-    title: "SaaS Product Development Company",
-    description: "From MVP to full-scale subscription platforms with authentication, billing, analytics and cloud infrastructure. We build SaaS applications that scale.",
-    ...buildAlternates(path, locale),
-    openGraph: {
-      title: "SaaS Product Development",
-      description: "From MVP to full-scale subscription platforms with authentication, billing, analytics and cloud infrastructure.",
-      url: `${siteConfig.url}/services/saas-development/`,
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "SaaS Product Development",
-      description: "From MVP to full-scale subscription platforms with authentication, billing, analytics and cloud infrastructure.",
-    },
-  };
+  const { title, description } = getLeadSeo("saas", locale);
+  return buildPageMetadata(path, locale, title, description);
 }
 
 export default async function SaaSDevelopment({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("services.saas");
+  const seo = getLeadSeo("saas", locale);
 
   const whatWeBuildItems = t.raw("whatWeBuild.items") as {
     title: string;
@@ -78,7 +66,7 @@ export default async function SaaSDevelopment({ params }: Props) {
           {t("label")}
         </p>
         <h1 className="text-4xl font-bold tracking-tight text-primary sm:text-5xl">
-          {t("title")}
+          {seo.heading}
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
           {t("description")}

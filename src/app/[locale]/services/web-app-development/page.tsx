@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { CTA } from "@/components/CTA";
-import { siteConfig, buildAlternates } from "@/lib/metadata";
+import { buildPageMetadata } from "@/lib/metadata";
+import { getLeadSeo } from "@/lib/lead-seo";
+import { migrationPath } from "@/lib/migration";
 import Script from "next/script";
 
 const path = "/services/web-app-development/";
@@ -24,28 +26,15 @@ type Props = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   setRequestLocale(locale);
-  return {
-    title: "Custom Web Application Development",
-    description: "Scalable web applications, admin dashboards, customer portals, and cloud-based business software built with modern technologies and designed for real-world use.",
-    ...buildAlternates(path, locale),
-    openGraph: {
-      title: "Custom Web Application Development",
-      description: "Secure, scalable web applications that allow your team and customers to access your software from anywhere, on any device.",
-      url: `${siteConfig.url}/services/web-app-development/`,
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Custom Web Application Development",
-      description: "Secure, scalable web applications that allow your team and customers to access your software from anywhere, on any device.",
-    },
-  };
+  const { title, description } = getLeadSeo("web", locale);
+  return buildPageMetadata(path, locale, title, description);
 }
 
 export default async function WebAppDevelopment({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("services.web");
+  const seo = getLeadSeo("web", locale);
 
   const whatWeBuildItems = t.raw("whatWeBuild.items") as {
     title: string;
@@ -74,11 +63,17 @@ export default async function WebAppDevelopment({ params }: Props) {
           {t("label")}
         </p>
         <h1 className="text-4xl font-bold tracking-tight text-primary sm:text-5xl">
-          {t("title")}
+          {seo.heading}
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
           {t("description")}
         </p>
+
+        <section className="mt-8 max-w-2xl rounded-xl border border-border bg-surface p-6">
+          <h2 className="text-xl font-semibold text-primary">{seo.next}</h2>
+          <p className="my-4 leading-relaxed text-muted">{seo.lead}</p>
+          <CTA href={migrationPath} variant="outline">{seo.link}</CTA>
+        </section>
 
         <section className="mt-16">
           <h2 className="text-2xl font-bold text-primary">

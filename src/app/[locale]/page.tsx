@@ -3,12 +3,14 @@ import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { getTranslations } from "next-intl/server";
 import { FadeIn } from "@/components/FadeIn";
-import { buildAlternates } from "@/lib/metadata";
+import { buildPageMetadata } from "@/lib/metadata";
+import { getLeadSeo } from "@/lib/lead-seo";
 import { CTA } from "@/components/CTA";
 import { AppIcon } from "@/components/AppIcon";
 import { Link } from "@/i18n/navigation";
 import { featuredProducts } from "@/lib/products";
 import { NutritionDemo } from "@/components/NutritionDemo";
+import { getMigrationCopy, migrationPath } from "@/lib/migration";
 
 const productIcons: Record<string, string> = {
   "vendrex-pos": "/images/icons/vendrex-pos.webp",
@@ -27,11 +29,8 @@ type Props = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   setRequestLocale(locale);
-  return {
-    title: "Custom Software Built Around Your Business | Boyo Apps",
-    description: "Boyo Apps builds custom internal tools, web applications, and business software around the way your business already operates. Tell us what slows you down.",
-    ...buildAlternates("/", locale),
-  };
+  const { title, description } = getLeadSeo("", locale);
+  return buildPageMetadata("/", locale, title, description);
 }
 
 export default async function Home({ params }: Props) {
@@ -73,6 +72,9 @@ export default async function Home({ params }: Props) {
                 <CTA href="/contact/">{t("hero.ctaStart")}</CTA>
                 <CTA href="/work/" variant="outline">{t("hero.ctaViewWork")}</CTA>
               </div>
+              <Link href={migrationPath} className="mt-6 inline-flex text-sm font-semibold text-accent underline underline-offset-4">
+                {getMigrationCopy(locale).heading}
+              </Link>
 
               <div className="mt-6 flex animate-fade-in-up flex-wrap items-center gap-x-4 gap-y-1 text-sm font-semibold text-muted" style={{ animationDelay: "0.35s" }}>
                 {(t.raw("hero.tags") as string[]).map((tag: string, i: number) => (

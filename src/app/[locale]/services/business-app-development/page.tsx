@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { CTA } from "@/components/CTA";
-import { siteConfig, buildAlternates } from "@/lib/metadata";
+import { buildPageMetadata } from "@/lib/metadata";
+import { getLeadSeo } from "@/lib/lead-seo";
 import Script from "next/script";
 
 const path = "/services/business-app-development/";
@@ -24,28 +25,15 @@ type Props = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   setRequestLocale(locale);
-  return {
-    title: "Custom Business Application Development",
-    description: "POS systems, inventory management, dashboards, internal tools and custom business software built for real-world operations — offline-first, multi-currency, and designed to scale.",
-    ...buildAlternates(path, locale),
-    openGraph: {
-      title: "Custom Business Application Development",
-      description: "Inventory systems, POS applications, dashboards, internal tools and custom software tailored to your business operations.",
-      url: `${siteConfig.url}/services/business-app-development/`,
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Custom Business Application Development",
-      description: "Inventory systems, POS applications, dashboards, internal tools and custom software tailored to your business operations.",
-    },
-  };
+  const { title, description } = getLeadSeo("business", locale);
+  return buildPageMetadata(path, locale, title, description);
 }
 
 export default async function BusinessAppDevelopment({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("services.business");
+  const seo = getLeadSeo("business", locale);
 
   const whatWeBuildItems = t.raw("whatWeBuild.items") as {
     title: string;
@@ -74,7 +62,7 @@ export default async function BusinessAppDevelopment({ params }: Props) {
           {t("label")}
         </p>
         <h1 className="text-4xl font-bold tracking-tight text-primary sm:text-5xl">
-          {t("title")}
+          {seo.heading}
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
           {t("description")}

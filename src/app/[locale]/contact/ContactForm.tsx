@@ -5,7 +5,14 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { CTA } from "@/components/CTA";
 
-export function ContactForm() {
+type MigrationForm = {
+  siteLabel: string;
+  notesLabel: string;
+  notesPlaceholder: string;
+  request: string;
+};
+
+export function ContactForm({ migration }: { migration?: MigrationForm } = {}) {
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState(false);
@@ -130,23 +137,40 @@ export function ContactForm() {
         />
       </div>
 
-      <div>
-        <label htmlFor="type" className="block text-sm font-medium text-primary">
-          {form.labels.projectType} <span className="text-accent">*</span>
-        </label>
-        <textarea
-          id="type"
-          name="type"
-          rows={3}
-          required
-          className="mt-1.5 block w-full rounded-lg border border-border bg-white px-4 py-3 text-sm text-primary placeholder-muted focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
-          placeholder={form.placeholders.projectType}
-        />
-      </div>
+      {migration ? (
+        <div>
+          <input type="hidden" name="service" value="GoDaddy to WordPress" />
+          <label htmlFor="currentWebsite" className="block text-sm font-medium text-primary">
+            {migration.siteLabel} <span className="text-accent">*</span>
+          </label>
+          <input
+            id="currentWebsite"
+            name="currentWebsite"
+            type="url"
+            required
+            placeholder="https://"
+            className="mt-1.5 block w-full rounded-lg border border-border bg-white px-4 py-3 text-sm text-primary placeholder-muted focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+          />
+        </div>
+      ) : (
+        <div>
+          <label htmlFor="type" className="block text-sm font-medium text-primary">
+            {form.labels.projectType} <span className="text-accent">*</span>
+          </label>
+          <textarea
+            id="type"
+            name="type"
+            rows={3}
+            required
+            className="mt-1.5 block w-full rounded-lg border border-border bg-white px-4 py-3 text-sm text-primary placeholder-muted focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+            placeholder={form.placeholders.projectType}
+          />
+        </div>
+      )}
 
       <div>
         <label htmlFor="message" className="block text-sm font-medium text-primary">
-          {form.labels.message} <span className="text-accent">*</span>
+          {migration?.notesLabel ?? form.labels.message} <span className="text-accent">*</span>
         </label>
         <textarea
           id="message"
@@ -154,7 +178,7 @@ export function ContactForm() {
           rows={5}
           required
           className="mt-1.5 block w-full rounded-lg border border-border bg-white px-4 py-3 text-sm text-primary placeholder-muted focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
-          placeholder={form.placeholders.message}
+          placeholder={migration?.notesPlaceholder ?? form.placeholders.message}
         />
       </div>
 
@@ -206,7 +230,7 @@ export function ContactForm() {
         disabled={sending}
         className="rounded-full bg-accent px-8 py-3.5 text-sm font-semibold text-white shadow-md shadow-accent/20 transition-all duration-300 hover:bg-accent-dark hover:shadow-xl hover:shadow-accent/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
       >
-        {sending ? form.sending : form.submit}
+        {sending ? form.sending : (migration?.request ?? form.submit)}
       </button>
     </form>
   );
