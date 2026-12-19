@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { siteConfig } from "@/lib/metadata";
 
 export const dynamic = "force-static";
 
@@ -11,6 +12,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: "/_next/",
       },
     ],
-    sitemap: "https://boyoapps.web.app/sitemap.xml",
+    sitemap: `${siteConfig.url}/sitemap.xml`,
   };
 }

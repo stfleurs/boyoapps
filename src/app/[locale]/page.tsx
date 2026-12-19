@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { getTranslations } from "next-intl/server";
 import { FadeIn } from "@/components/FadeIn";
-import { buildAlternates } from "@/lib/metadata";
+import { buildPageMetadata } from "@/lib/metadata";
+import { getLeadSeo } from "@/lib/lead-seo";
 import { CTA } from "@/components/CTA";
 import { AppIcon } from "@/components/AppIcon";
 import { Link } from "@/i18n/navigation";
@@ -28,11 +29,8 @@ type Props = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   setRequestLocale(locale);
-  return {
-    title: "Custom Software Built Around Your Business | Boyo Apps",
-    description: "Boyo Apps builds custom internal tools, web applications, and business software around the way your business already operates. Tell us what slows you down.",
-    ...buildAlternates("/", locale),
-  };
+  const { title, description } = getLeadSeo("", locale);
+  return buildPageMetadata("/", locale, title, description);
 }
 
 export default async function Home({ params }: Props) {
