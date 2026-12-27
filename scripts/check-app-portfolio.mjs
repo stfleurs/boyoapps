@@ -21,7 +21,10 @@ for (const locale of ["en","fr"]) {
    assert.ok(catalog.includes("id="+id),slug+" not linked in catalog");
    const path = "/"+locale+"/work/"+slug+"/"; const page = html(path);
    const canonical = standalone[slug] ? "https://"+standalone[slug]+(locale==="fr"?"/fr/":"/") : root+path;
-   assert.ok(page.includes('rel="canonical" href="'+canonical+'"') || page.includes('href="'+canonical+'" rel="canonical"'),slug+" canonical");
+   const canonicalTag = [...page.matchAll(/<link\b[^>]*>/g)].map(x=>x[0]).find(tag=>tag.includes('rel="canonical"'));
+   const actualCanonical = canonicalTag?.match(/href="([^"]+)"/)?.[1];
+   assert.ok(actualCanonical,slug+" missing canonical");
+   assert.equal(new URL(actualCanonical).href,new URL(canonical).href,slug+" canonical");
    if(standalone[slug])assert.ok(catalog.includes(canonical),slug+" standalone link");
    assert.ok(page.includes("id="+id),slug+" no Play CTA");
    assert.equal(locs.includes(root+path),!standalone[slug],slug+" local sitemap canonical mismatch");
