@@ -9,6 +9,8 @@ export type Product = {
   website?: string;
   // Dedicated websites are linked directly; never create a duplicate work detail page.
   externalOnly?: boolean;
+  // Canonical marketing website, with EN root and FR subdirectory.
+  standaloneWebsite?: boolean;
   googlePlay?: string;
   iconColor: string;
   capabilities: string[];
@@ -136,6 +138,8 @@ export const products: Product[] = [
   },
   {
     slug: "next-up",
+    website: "https://boyoapps-next-up.web.app/",
+    standaloneWebsite: true,
     name: "NeXT Up",
     category: "Productivity",
     shortDescription:
@@ -196,6 +200,8 @@ export const products: Product[] = [
   },
   {
     "slug": "powerwave",
+    website: "https://boyoapps-powerwave.web.app/",
+    standaloneWebsite: true,
     "name": "PowerWave",
     "category": "Charging & Battery Diagnostics",
     "shortDescription": "See live battery current, estimate charging power and compare your chargers and cables.",
@@ -214,6 +220,8 @@ export const products: Product[] = [
   },
   {
     "slug": "duct-tape-protocol",
+    website: "https://boyoapps-duct-tape.web.app/",
+    standaloneWebsite: true,
     "name": "Duct Tape Protocol",
     "category": "Sci-Fi Repair Game",
     "shortDescription": "Keep a malfunctioning spaceship together with tape, tools and quick thinking.",
@@ -232,6 +240,8 @@ export const products: Product[] = [
   },
   {
     "slug": "ti-pwen-ti-kwa",
+    website: "https://boyoapps-ti-pwen.web.app/",
+    standaloneWebsite: true,
     "name": "Ti Pwen Ti Kwa",
     "category": "Five-in-a-Row Game",
     "shortDescription": "A Haitian notebook-inspired five-in-a-row game. Play solo or with a friend offline.",
@@ -302,3 +312,8 @@ export const products: Product[] = [
 ];
 
 export const featuredProducts = products.filter((p) => p.featured);
+
+export function standaloneUrl(product: Product, locale: string): string | undefined {
+  if (!product.standaloneWebsite || !product.website) return undefined;
+  return new URL(locale === "fr" ? "/fr/" : "/", product.website).href;
+}

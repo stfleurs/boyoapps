@@ -9,6 +9,7 @@ const live = {
  "duct-tape-protocol": "com.boyoapps.ducttapeprotocol",
 };
 const external = { "wovia-transit": ["com.stfleurs.com","https://woviatransit.web.app/"], "media-relay": ["media.relay.app","https://mediarelayapp.web.app/"], kalkil: ["com.boyoapps.kalkil","https://kalkil.pages.dev/"] };
+const standalone = { powerwave: "boyoapps-powerwave.web.app", "duct-tape-protocol": "boyoapps-duct-tape.web.app", "next-up": "boyoapps-next-up.web.app", "ti-pwen-ti-kwa": "boyoapps-ti-pwen.web.app" };
 const html = (path) => readFileSync("out" + path + "index.html", "utf8");
 const sitemap = readFileSync("out/sitemap.xml","utf8");
 const locs = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
@@ -19,9 +20,14 @@ for (const locale of ["en","fr"]) {
  for (const [slug,id] of Object.entries(live)) {
    assert.ok(catalog.includes("id="+id),slug+" not linked in catalog");
    const path = "/"+locale+"/work/"+slug+"/"; const page = html(path);
-   assert.ok(page.includes('rel="canonical" href="'+root+path+'"') || page.includes('href="'+root+path+'" rel="canonical"'),slug+" canonical");
+   const canonical = standalone[slug] ? "https://"+standalone[slug]+(locale==="fr"?"/fr/":"/") : root+path;
+   const canonicalTag = [...page.matchAll(/<link\b[^>]*>/g)].map(x=>x[0]).find(tag=>tag.includes('rel="canonical"'));
+   const actualCanonical = canonicalTag?.match(/href="([^"]+)"/)?.[1];
+   assert.ok(actualCanonical,slug+" missing canonical");
+   assert.equal(new URL(actualCanonical).href,new URL(canonical).href,slug+" canonical");
+   if(standalone[slug])assert.ok(catalog.includes(canonical),slug+" standalone link");
    assert.ok(page.includes("id="+id),slug+" no Play CTA");
-   assert.ok(locs.includes(root+path),slug+" missing sitemap entry");
+   assert.equal(locs.includes(root+path),!standalone[slug],slug+" local sitemap canonical mismatch");
  }
  for (const [slug,[id,url]] of Object.entries(external)) {
    assert.ok(catalog.includes(url) && catalog.includes("id="+id),slug+" external listing");
@@ -29,7 +35,9 @@ for (const locale of ["en","fr"]) {
  }
  const pending = html("/"+locale+"/work/ti-pwen-ti-kwa/");
  assert.ok(pending.includes('data-release-status="pending"'));
+ assert.ok(pending.includes("https://"+standalone["ti-pwen-ti-kwa"]+(locale==="fr"?"/fr/":"/")));
  assert.ok(!pending.includes("data-store-link"));
+ assert.ok(catalog.includes("https://"+standalone["ti-pwen-ti-kwa"]+(locale==="fr"?"/fr/":"/")));
  assert.ok(!catalog.includes("id=ht.lakay.tipwentikwa"));
  assert.ok(html("/"+locale+"/work/ti-pwen-ti-kwa/privacy/").includes("boyoapps@gmail.com"));
  for (const slug of ["solar-merge","powerwave","duct-tape-protocol","ti-pwen-ti-kwa","next-up"]) {

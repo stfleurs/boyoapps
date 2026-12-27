@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://boyoapps-duct-tape.web.app/sitemap.xml
