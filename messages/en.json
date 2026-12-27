@@ -1465,7 +1465,7 @@
       "description": "Explore the products and applications built by Boyo Apps. Real engineering, real products, real results."
     },
     "title": "Our Work",
-    "description": "Real products. Real engineering. Every application here was designed, built and shipped by Boyo Apps.",
+    "description": "Explore Boyo Apps products, projects in preparation and their official websites.",
     "statusBadges": {
       "inDevelopment": "In Development",
       "concept": "Concept"
@@ -1513,7 +1513,8 @@
         "category": "Mobile Game",
         "description": "An engaging solar-themed merge game for mobile devices."
       }
-    ]
+    ],
+    "website": "Official website ↗"
   },
   "products": {
     "vendrex-pos": {
@@ -1553,8 +1554,38 @@
     },
     "solar-merge": {
       "name": "Solar Merge",
-      "category": "Mobile Game",
-      "shortDescription": "An engaging solar-themed merge game for mobile devices."
+      "category": "Strategy Puzzle",
+      "shortDescription": "Connect and merge matching energy tiles, plan your moves and chase a higher score."
+    },
+    "powerwave": {
+      "name": "PowerWave",
+      "category": "Charging & Battery Diagnostics",
+      "shortDescription": "See live battery current, estimate charging power and compare your chargers and cables."
+    },
+    "duct-tape-protocol": {
+      "name": "Duct Tape Protocol",
+      "category": "Sci-Fi Repair Game",
+      "shortDescription": "Keep a malfunctioning spaceship together with tape, tools and quick thinking."
+    },
+    "ti-pwen-ti-kwa": {
+      "name": "Ti Pwen Ti Kwa",
+      "category": "Five-in-a-Row Game",
+      "shortDescription": "A Haitian notebook-inspired five-in-a-row game. Play solo or with a friend offline."
+    },
+    "wovia-transit": {
+      "name": "Wovia Transit",
+      "category": "Transit & Travel",
+      "shortDescription": "Bus schedules, routes and maps for supported transit networks."
+    },
+    "media-relay": {
+      "name": "Media Relay",
+      "category": "Media Backup",
+      "shortDescription": "Back up and organize chat media on Android."
+    },
+    "kalkil": {
+      "name": "Kalkil",
+      "category": "Educational Game",
+      "shortDescription": "Practice arithmetic and build confidence with a child-friendly, ad-free math game."
     }
   },
   "privacy": {

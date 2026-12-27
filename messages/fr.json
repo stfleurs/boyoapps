@@ -1465,7 +1465,7 @@
       "description": "Découvrez les produits et applications construits par Boyo Apps. Une vraie ingénierie, de vrais produits, de vrais résultats."
     },
     "title": "Nos réalisations",
-    "description": "De vrais produits. Une vraie ingénierie. Chaque application ici a été conçue, développée et livrée par Boyo Apps.",
+    "description": "Découvrez les applications de Boyo Apps, nos projets en préparation et leurs sites officiels.",
     "statusBadges": {
       "inDevelopment": "En développement",
       "concept": "Concept"
@@ -1513,7 +1513,8 @@
         "category": "Jeu mobile",
         "description": "Un jeu de fusion captivant sur le thème de l'énergie solaire pour appareils mobiles."
       }
-    ]
+    ],
+    "website": "Site officiel ↗"
   },
   "products": {
     "vendrex-pos": {
@@ -1553,8 +1554,38 @@
     },
     "solar-merge": {
       "name": "Solar Merge",
-      "category": "Jeu mobile",
-      "shortDescription": "Un jeu de fusion captivant sur le thème de l'énergie solaire pour appareils mobiles."
+      "category": "Jeu de stratégie",
+      "shortDescription": "Fusionnez les éléments d’énergie, planifiez vos coups et battez votre record."
+    },
+    "powerwave": {
+      "name": "PowerWave",
+      "category": "Diagnostic de charge et batterie",
+      "shortDescription": "Mesurez le courant de charge et comparez vos chargeurs et câbles."
+    },
+    "duct-tape-protocol": {
+      "name": "Duct Tape Protocol",
+      "category": "Jeu de réparation spatiale",
+      "shortDescription": "Gardez un vaisseau en état avec du ruban adhésif, des outils et de bons réflexes."
+    },
+    "ti-pwen-ti-kwa": {
+      "name": "Ti Pwen Ti Kwa",
+      "category": "Jeu de cinq-en-ligne",
+      "shortDescription": "Retrouvez le cahier à carreaux haïtien, en solo ou à deux, hors connexion."
+    },
+    "wovia-transit": {
+      "name": "Wovia Transit",
+      "category": "Transport et mobilité",
+      "shortDescription": "Horaires, itinéraires et cartes pour les réseaux de transport pris en charge."
+    },
+    "media-relay": {
+      "name": "Media Relay",
+      "category": "Sauvegarde de médias",
+      "shortDescription": "Sauvegardez et organisez les médias de conversation sur Android."
+    },
+    "kalkil": {
+      "name": "Kalkil",
+      "category": "Jeu éducatif",
+      "shortDescription": "Apprenez le calcul avec un jeu sans publicité, conçu pour les enfants."
     }
   },
   "privacy": {

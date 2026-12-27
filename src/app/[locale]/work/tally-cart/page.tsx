@@ -46,7 +46,7 @@ const jsonLd = {
       operatingSystem: "Android",
       description:
         "Shared grocery list and budget tracking application with real-time collaboration, shelf-price scanning and shopping expense management.",
-      url: "https://tallycart-prod.web.app/",
+      url: "https://tallycart.org/",
       author: { "@type": "Organization", name: "Boyo Apps" },
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     },

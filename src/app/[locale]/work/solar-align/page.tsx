@@ -232,6 +232,8 @@ export default async function SolarAlignCaseStudy({ params }: Props) {
         </section>
 
         <section className="mt-12 flex flex-wrap gap-4 border-t border-border pt-8">
+          {product.googlePlay && <CTA href={product.googlePlay} variant="secondary">Google Play ↗</CTA>}
+          {product.website && <CTA href={product.website} variant="outline">{locale === "fr" ? "Site officiel" : "Official website"} ↗</CTA>}
           <CTA href="/contact/">{t("ctas.buildSimilar")}</CTA>
         </section>
       </div>
