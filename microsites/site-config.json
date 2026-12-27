@@ -25,6 +25,6 @@
     "host": "tipwentikwa.boyoapps.com",
     "target": "micro-ti-pwen",
     "package": null,
-    "ads": false
+    "ads": true
   }
 ]
