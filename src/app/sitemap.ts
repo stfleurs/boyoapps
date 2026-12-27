@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { products } from "@/lib/products";
 import { routing } from "@/i18n/routing";
 import { buildAlternates } from "@/lib/metadata";
 import { migrationPath, migrationCasePath } from "@/lib/migration";
@@ -22,14 +23,8 @@ const paths = [
   migrationPath,
   migrationCasePath,
   "/work/",
-  "/work/vendrex-pos/",
-  "/work/tally-cart/",
-  "/work/receet-pro/",
-  "/work/solar-align/",
-  "/work/boyomart/",
-  "/work/next-up/",
-  "/work/gqrly/",
-  "/work/solar-merge/",
+  ...products.filter((product) => !product.externalOnly).map((product) => `/work/${product.slug}/`),
+  "/work/ti-pwen-ti-kwa/privacy/",
   "/industries/retail/",
   "/industries/small-business/",
   "/industries/solar-energy/",

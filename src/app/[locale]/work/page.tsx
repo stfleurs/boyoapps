@@ -15,6 +15,10 @@ const productIcons: Record<string, string> = {
   "gqrly": "/images/icons/gqrly.webp",
   "next-up": "/images/icons/next-up.webp",
   "boyomart": "/images/icons/boyomart.webp",
+  "solar-merge": "/images/icons/solar-merge-original.png",
+  "powerwave": "/images/icons/powerwave.png",
+  "duct-tape-protocol": "/images/icons/duct-tape-protocol.svg",
+  "ti-pwen-ti-kwa": "/images/icons/ti-pwen-ti-kwa.webp",
 };
 
 type Props = {
@@ -58,9 +62,8 @@ export default async function Work({ params }: Props) {
 
       <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {products.map((product) => (
-          <Link
+          <article
             key={product.slug}
-            href={`/work/${product.slug}/`}
             className="group rounded-2xl border border-border bg-white p-8 transition-all hover:-translate-y-1 hover:border-accent/30 hover:shadow-xl"
           >
             {productIcons[product.slug] ? (
@@ -90,23 +93,17 @@ export default async function Work({ params }: Props) {
             <p className="mt-3 text-sm leading-relaxed text-muted">
               {p(`${product.slug}.shortDescription`)}
             </p>
-            {product.googlePlay && (
-              <a
-                href={product.googlePlay}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-accent hover:text-accent-dark"
-              >
-                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M11.5 4.45c-.02-.26-.19-.49-.45-.57-.23-.07-.47.04-.61.23l-2.3 3.01c-.25.33-.53.38-.81.15-.14-.12-.28-.26-.44-.41-.25-.23-.55-.23-.82 0-.16.15-.3.29-.44.41-.28.23-.55.29-.81.15L6.98 5.55c-.14-.19-.37-.28-.61-.23-.26.08-.43.31-.45.57-.05.72-.08 1.46-.08 2.19 0 2.85.27 5.57.8 8.12.14.67.7 1.09 1.14.67.52-.5 1.17-.82 1.84-.82.35 0 .7.12 1 .32.5.34.86.86 1.07 1.42.22.62.19 1.29-.1 1.87-.32.65-.85 1.07-1.43 1.16-.07.01-.13 0-.19-.02-.41-.14-.76-.38-1.02-.7-.3-.4-.5-.9-.54-1.42a28.9 28.9 0 0 1-.04-1.71c0-.39 0-.77-.02-1.15-.02-.6-.04-1.2-.05-1.8zm7.86 10.04c-.56.58-1.38.94-2.25 1.05-.88.11-1.75-.09-2.5-.54-.74-.45-1.29-1.13-1.59-1.91-.3-.78-.34-1.58-.11-2.34.27-.86.84-1.47 1.58-1.8.73-.33 1.53-.39 2.31-.16.78.23 1.39.75 1.76 1.35.32.51.4 1.08.25 1.65-.15.59-.6.96-1.14 1.15zM8.42 15.9c.53-.61 1.25-1 2.12-1.17.88-.17 1.76.07 2.5.64.74.58 1.31 1.44 1.62 2.39.32.97.37 1.97.1 2.92-.3.97-.94 1.67-1.73 2.07-.78.4-1.61.45-2.44.12-.84-.33-1.49-.96-1.87-1.75-.38-.79-.45-1.66-.15-2.46.32-.82.94-1.39 1.7-1.71zM9.12 9.04c-.19.19-.33.43-.4.69-.12.42-.05.87.18 1.2.23.32.56.5.93.5.38 0 .71-.18.93-.5.22-.33.3-.78.11-1.2-.19-.42-.45-.66-.71-.85-.26-.18-.56-.25-.9-.25-.34 0-.64.07-.9.22-.27.15-.45.38-.52.66z" />
-                </svg>
-                {t("googlePlay")}
-              </a>
-            )}
-            <span className="mt-6 inline-flex items-center gap-1 text-sm font-medium text-accent">
-              {t("viewDetails")}
-            </span>
-          </Link>
+            <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
+              {product.externalOnly ? (
+                <a href={product.website} className="font-semibold text-accent underline underline-offset-4">{t("website")}</a>
+              ) : (
+                <Link href={`/work/${product.slug}/`} className="font-semibold text-accent underline underline-offset-4">{t("viewDetails")}</Link>
+              )}
+              {product.googlePlay && product.status === "live" && (
+                <a href={product.googlePlay} className="text-sm font-medium text-accent underline underline-offset-4">{t("googlePlay")}</a>
+              )}
+            </div>
+          </article>
         ))}
       </div>
     </div>

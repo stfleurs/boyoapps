@@ -46,7 +46,7 @@ const jsonLdGqrly = {
       operatingSystem: "Web",
       description:
         "QR code generation and analytics platform with real-time tracking and campaign management.",
-      url: "https://gqrly.com/",
+      url: "https://gqrly.cc/",
       author: { "@type": "Organization", name: "Boyo Apps" },
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     },
@@ -155,6 +155,8 @@ export default async function GQRlyPage({ params }: Props) {
           </div>
         </section>
         <div className="mt-12 border-t border-border pt-8">
+          {product.googlePlay && <CTA href={product.googlePlay} variant="secondary">Google Play ↗</CTA>}
+          {product.website && <CTA href={product.website} variant="outline">{locale === "fr" ? "Site officiel" : "Official website"} ↗</CTA>}
           <CTA href="/contact/">{t("ctas.buildSimilar")}</CTA>
         </div>
       </div>

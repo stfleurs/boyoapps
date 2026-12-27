@@ -159,6 +159,7 @@ export default async function BoyoMartPage({ params }: Props) {
               {t("ctas.googlePlay")}
             </CTA>
           )}
+          {product.website && <CTA href={product.website} variant="outline">{locale === "fr" ? "Site officiel" : "Official website"} ↗</CTA>}
           <CTA href="/contact/">{t("ctas.buildSimilar")}</CTA>
         </div>
       </div>

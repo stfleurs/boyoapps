@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import Script from "next/script";
+import Image from "next/image";
 import { CTA } from "@/components/CTA";
 import { products } from "@/lib/products";
-import { siteConfig, buildAlternates } from "@/lib/metadata";
+import { buildAlternates } from "@/lib/metadata";
 
 const product = products.find((p) => p.slug === "next-up")!;
-const siteUrl = siteConfig.url;
 const pathname = "/work/next-up/";
 
 type Props = {
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: t("og.title"),
       description: t("og.description"),
-      url: `${siteUrl}/work/next-up/`,
+      url: buildAlternates(pathname, locale).alternates.canonical,
       type: "article",
     },
     twitter: {
@@ -141,6 +141,13 @@ export default async function NextUpPage({ params }: Props) {
               </li>
             ))}
           </ul>
+        </section>
+        <section className="mt-10">
+          <h2 className="text-2xl font-bold text-primary">{locale === "fr" ? "Aperçu de l’application" : "See the app"}</h2>
+          <div className="mt-5 flex flex-wrap gap-5">
+            {[1, 2].map((shot) => <Image key={shot} src={`/images/screenshots/next-up-${shot}.png`} alt={`${locale === "fr" ? "Capture officielle Google Play" : "Official Google Play screenshot"} ${shot}`} width={144} height={296} className="rounded-xl border border-border" />)}
+          </div>
+          <a href="https://sites.google.com/view/nextup-privacy-policy/home" className="mt-5 inline-block font-semibold text-accent underline">{locale === "fr" ? "Confidentialité" : "Privacy policy"}</a>
         </section>
         <section className="mt-10">
           <h2 className="text-2xl font-bold text-primary">{t("faqTitle")}</h2>
