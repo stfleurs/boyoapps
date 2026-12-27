@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { CTA } from "@/components/CTA";
-import { buildAlternates } from "@/lib/metadata";
+import { buildPageMetadata } from "@/lib/metadata";
 import { getMigrationCopy, migrationCasePath, migrationPath } from "@/lib/migration";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -9,7 +9,7 @@ type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const { caseTitle, caseDescription } = getMigrationCopy(locale);
-  return { title: caseTitle, description: caseDescription, ...buildAlternates(migrationCasePath, locale) };
+  return buildPageMetadata(migrationCasePath, locale, caseTitle, caseDescription);
 }
 
 export default async function WordPressMigrationCaseStudy({ params }: Props) {

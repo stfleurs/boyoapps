@@ -3,10 +3,9 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import Script from "next/script";
 import { CTA } from "@/components/CTA";
 import { products } from "@/lib/products";
-import { siteConfig, buildAlternates } from "@/lib/metadata";
+import { buildAlternates } from "@/lib/metadata";
 
 const product = products.find((p) => p.slug === "gqrly")!;
-const siteUrl = siteConfig.url;
 const pathname = "/work/gqrly/";
 
 type Props = {
@@ -25,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: t("og.title"),
       description: t("og.description"),
-      url: `${siteUrl}/work/gqrly/`,
+      url: buildAlternates(pathname, locale).alternates.canonical,
       type: "article",
     },
     twitter: {

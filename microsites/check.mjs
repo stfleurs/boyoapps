@@ -23,6 +23,14 @@ for(const site of configs){
   const html=readFileSync(path.join(root,page,"index.html"),"utf8");
   assert.ok(html.includes('rel="canonical" href="'+host+page+'"'));
   assert.ok(html.includes('hreflang="en"')&&html.includes('hreflang="fr"'));
+  const enPage=page.endsWith("/privacy/")?"/privacy/":"/";
+  const frPage=enPage==="/" ? "/fr/" : "/fr/privacy/";
+  for(const [lang,route] of [["en",enPage],["fr",frPage],["x-default",enPage]]){
+   assert.ok(html.includes('hreflang="'+lang+'" href="'+host+route+'"'),site.slug+" invalid alternate");
+  }
+  assert.ok(html.includes('property="og:url" content="'+host+page+'"'),site.slug+" wrong social URL");
+  assert.ok(!/https:\/\/boyoapps(?:-powerwave|-duct-tape|-next-up|-ti-pwen)?\.web\.app/.test(html),site.slug+" old hostname");
+
   assert.ok(html.includes('<meta name="description"')&&html.includes('<meta property="og:title"'));
   if(page==="/"||page==="/fr/"){
    if(site.package)assert.ok(html.includes("id="+site.package)&&html.includes("data-store-link"));

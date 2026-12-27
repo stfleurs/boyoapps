@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { buildAlternates } from "@/lib/metadata";
+import { siteConfig, buildPageMetadata } from "@/lib/metadata";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 
@@ -12,10 +12,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "terms" });
 
-  return {
-    title: t("meta.title"),
-    ...buildAlternates("/terms/", locale),
-  };
+  return buildPageMetadata("/terms/", locale, t("meta.title"), siteConfig.description);
 }
 
 export default async function Terms({ params }: Props) {

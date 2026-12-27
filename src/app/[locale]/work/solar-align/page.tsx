@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { CTA } from "@/components/CTA";
 import { products } from "@/lib/products";
-import { siteConfig, buildAlternates } from "@/lib/metadata";
+import { buildAlternates } from "@/lib/metadata";
 import Script from "next/script";
 
 const product = products.find((p) => p.slug === "solar-align")!;
-const siteUrl = siteConfig.url;
 const pathname = "/work/solar-align/";
 
 type Props = {
@@ -25,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: t("og.title"),
       description: t("og.description"),
-      url: `${siteUrl}/work/solar-align/`,
+      url: buildAlternates(pathname, locale).alternates.canonical,
       type: "article",
     },
     twitter: {

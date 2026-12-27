@@ -3,7 +3,7 @@ import Image from "next/image";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { CTA } from "@/components/CTA";
 import { NutritionDemo } from "@/components/NutritionDemo";
-import { siteConfig, buildAlternates } from "@/lib/metadata";
+import { buildAlternates } from "@/lib/metadata";
 import Script from "next/script";
 import { Link } from "@/i18n/navigation";
 
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: t("pageTitle"),
       description: t("metaDescription"),
-      url: `${siteConfig.url}/custom-business-tools/`,
+      url: buildAlternates(path, locale).alternates.canonical,
       type: "website",
     },
     twitter: {
