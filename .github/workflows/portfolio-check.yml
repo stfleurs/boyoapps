@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -19,8 +19,8 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: node scripts/check-app-portfolio.mjs
-      - run: npm install --no-save --package-lock=false playwright@1.57.0
-      - run: npx playwright install --with-deps chromium
+      - run: npm install --prefix "$RUNNER_TEMP/portfolio-browser" playwright@1.57.0
+      - run: "$RUNNER_TEMP/portfolio-browser/node_modules/.bin/playwright" install --with-deps chromium
       - run: |
           python3 -m http.server 4173 --directory out &
           server=$!
@@ -29,4 +29,4 @@ jobs:
             curl --fail --silent http://127.0.0.1:4173/en/work/ >/dev/null && break
             sleep 1
           done
-          node scripts/check-app-portfolio-browser.mjs
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/portfolio-browser/node_modules/playwright/index.mjs" node scripts/check-app-portfolio-browser.mjs
