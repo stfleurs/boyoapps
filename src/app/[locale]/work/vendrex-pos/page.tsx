@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { CTA } from "@/components/CTA";
-import { siteConfig, buildAlternates } from "@/lib/metadata";
+import { buildAlternates } from "@/lib/metadata";
 import Script from "next/script";
 
-const siteUrl = siteConfig.url;
 const pathname = "/work/vendrex-pos/";
 
 type Props = {
@@ -23,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: t("og.title"),
       description: t("og.description"),
-      url: `${siteUrl}/work/vendrex-pos/`,
+      url: buildAlternates(pathname, locale).alternates.canonical,
       type: "article",
     },
     twitter: {

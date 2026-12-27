@@ -1,6 +1,6 @@
 # Boyo Apps domain cutover
 
-The public site currently uses `https://boyoapps.web.app`. Don't add or verify that URL in Search Console for this change; the following steps are for the approved custom-domain move.
+The public canonical host is `https://boyoapps.com`. Keep the former Firebase URL `https://boyoapps.web.app` available for existing links and app-ads.txt. The four dedicated marketing sites use their respective `*.boyoapps.com` hosts and retain their Firebase aliases. The www custom domain redirects to the apex. Cloudflare records should be DNS-only for Firebase Hosting certificate issuance and renewal.
 
 1. Connect the chosen domain to the existing Firebase Hosting site and wait for HTTPS. Keep the existing English and French page paths unchanged; the custom site must serve the same paths.
 2. Update `siteConfig.url` and any remaining hard-coded references to the old hostname (search both code and public assets). Build and confirm that the new sitemap, robots sitemap directive, canonical tags, language alternatives, and social URLs use the new HTTPS host. Check that priority pages are 200 and not blocked from indexing.
@@ -8,3 +8,5 @@ The public site currently uses `https://boyoapps.web.app`. Don't add or verify t
 4. Verify the new domain in Search Console and submit its sitemap when the owner is ready. If a Change of Address is appropriate and available for the old URL, it requires ownership of both properties and working redirects; verify the old property only with the owner's approval. Keep existing site links and directory profiles up to date after the switch.
 
 Google's site-move guide: https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes
+
+**Release gate:** verify every new domain serves the same live content over valid HTTPS before deploying new-host canonicals, sitemaps, or portfolio links. Publish the four microsites first, then the portfolio. Submit the five verified HTTPS sitemaps to the domain property only after checking the live deployed sitemap URLs/metadata and root app-ads.txt. Firebase default hosts share the same static files with custom domains; avoid hostname-agnostic redirects that would create loops. Canonicals are the safe fallback until a tested host-specific redirect is available.

@@ -37,8 +37,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   setRequestLocale(locale);
   const copy = locale === "fr" ? content.fr : content.en;
   const metadata = buildPageMetadata(route, locale, copy.title, copy.intro);
-  const canonical = "https://boyoapps-ti-pwen.web.app" + (locale === "fr" ? "/fr/privacy/" : "/privacy/");
-  return { ...metadata, alternates: { canonical, languages: { en: "https://boyoapps-ti-pwen.web.app/privacy/", fr: "https://boyoapps-ti-pwen.web.app/fr/privacy/", "x-default": "https://boyoapps-ti-pwen.web.app/privacy/" } }, openGraph: { ...metadata.openGraph, url: canonical } };
+  const canonical = "https://tipwentikwa.boyoapps.com" + (locale === "fr" ? "/fr/privacy/" : "/privacy/");
+  return { ...metadata, alternates: { canonical, languages: { en: "https://tipwentikwa.boyoapps.com/privacy/", fr: "https://tipwentikwa.boyoapps.com/fr/privacy/", "x-default": "https://tipwentikwa.boyoapps.com/privacy/" } }, openGraph: { ...metadata.openGraph, url: canonical } };
 }
 
 export default async function PrivacyPage({ params }: Props) {

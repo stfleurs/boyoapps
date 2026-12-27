@@ -138,7 +138,7 @@ export const products: Product[] = [
   },
   {
     slug: "next-up",
-    website: "https://boyoapps-next-up.web.app/",
+    website: "https://nextup.boyoapps.com/",
     standaloneWebsite: true,
     name: "NeXT Up",
     category: "Productivity",
@@ -200,7 +200,7 @@ export const products: Product[] = [
   },
   {
     "slug": "powerwave",
-    website: "https://boyoapps-powerwave.web.app/",
+    website: "https://powerwave.boyoapps.com/",
     standaloneWebsite: true,
     "name": "PowerWave",
     "category": "Charging & Battery Diagnostics",
@@ -220,7 +220,7 @@ export const products: Product[] = [
   },
   {
     "slug": "duct-tape-protocol",
-    website: "https://boyoapps-duct-tape.web.app/",
+    website: "https://ducttape.boyoapps.com/",
     standaloneWebsite: true,
     "name": "Duct Tape Protocol",
     "category": "Sci-Fi Repair Game",
@@ -240,7 +240,7 @@ export const products: Product[] = [
   },
   {
     "slug": "ti-pwen-ti-kwa",
-    website: "https://boyoapps-ti-pwen.web.app/",
+    website: "https://tipwentikwa.boyoapps.com/",
     standaloneWebsite: true,
     "name": "Ti Pwen Ti Kwa",
     "category": "Five-in-a-Row Game",

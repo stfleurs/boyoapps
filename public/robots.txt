@@ -3,4 +3,4 @@ Allow: /
 Allow: /_next/static/
 Disallow: /_next/
 
-Sitemap: https://boyoapps.web.app/sitemap.xml
+Sitemap: https://boyoapps.com/sitemap.xml

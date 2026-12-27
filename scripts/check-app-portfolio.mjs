@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 
-const root = "https://boyoapps.web.app";
+const root = "https://boyoapps.com";
 const live = {
  "vendrex-pos": "vendrex.pos", "tally-cart": "tally.cart", "receet-pro": "receet.pro",
  "solar-align": "com.solaralign", "boyomart": "com.boyomart.app", "next-up": "com.next.up",
@@ -9,11 +9,34 @@ const live = {
  "duct-tape-protocol": "com.boyoapps.ducttapeprotocol",
 };
 const external = { "wovia-transit": ["com.stfleurs.com","https://woviatransit.web.app/"], "media-relay": ["media.relay.app","https://mediarelayapp.web.app/"], kalkil: ["com.boyoapps.kalkil","https://kalkil.pages.dev/"] };
-const standalone = { powerwave: "boyoapps-powerwave.web.app", "duct-tape-protocol": "boyoapps-duct-tape.web.app", "next-up": "boyoapps-next-up.web.app", "ti-pwen-ti-kwa": "boyoapps-ti-pwen.web.app" };
+const standalone = { powerwave: "powerwave.boyoapps.com", "duct-tape-protocol": "ducttape.boyoapps.com", "next-up": "nextup.boyoapps.com", "ti-pwen-ti-kwa": "tipwentikwa.boyoapps.com" };
 const html = (path) => readFileSync("out" + path + "index.html", "utf8");
 const sitemap = readFileSync("out/sitemap.xml","utf8");
 const locs = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
 assert.equal(locs.length,new Set(locs).size,"Duplicate sitemap URLs");
+// Every indexable URL must resolve to a real exported page, with matching
+// canonical and social URL plus reciprocal bilingual alternate links.
+const metadataTag = (page, attr, value, result) => {
+  const tag = [...page.matchAll(/<(?:link|meta)\b[^>]*>/g)].map(x=>x[0])
+    .find(t=>t.includes(attr+'="'+value+'"'));
+  return tag?.match(new RegExp(result+'="([^"]+)"'))?.[1];
+};
+for (const loc of locs) {
+  const u = new URL(loc);
+  assert.equal(u.origin,root,"Unexpected sitemap host");
+  const page=html(u.pathname);
+  assert.equal(metadataTag(page,"rel","canonical","href"),loc,"Canonical: "+loc);
+  assert.equal(metadataTag(page,"property","og:url","content"),loc,"OG URL: "+loc);
+  const path=u.pathname.replace(/^\/(en|fr)\//,"/");
+  for (const lang of ["en","fr","x-default"]) {
+    assert.equal(metadataTag(page,"hrefLang",lang,"href") ?? metadataTag(page,"hreflang",lang,"href"),root+"/"+(lang==="x-default"?"en":lang)+path,"Alternate: "+loc);
+  }
+}
+for (const [,loc] of readFileSync("out/sitemap-pages.xml","utf8").matchAll(/<loc>(.*?)<\/loc>/g)) {
+  assert.ok(locs.includes(loc),"Legacy sitemap contains noncanonical URL: "+loc);
+}
+assert.ok(readFileSync("out/robots.txt","utf8").includes("Sitemap: "+root+"/sitemap.xml"));
+
 assert.equal(readFileSync("out/app-ads.txt","utf8").trim(),"google.com, pub-7279753852255468, DIRECT, f08c47fec0942fa0");
 for (const locale of ["en","fr"]) {
  const catalog = html("/"+locale+"/work/");

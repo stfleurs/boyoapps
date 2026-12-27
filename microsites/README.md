@@ -2,10 +2,10 @@
 
 Four independently deployed static websites with shared project **boyoapp**, separate hosting targets and no database or runtime functions:
 
-- powerwave: https://boyoapps-powerwave.web.app/ — target `micro-powerwave`
-- duct-tape-protocol: https://boyoapps-duct-tape.web.app/ — target `micro-duct-tape`
-- next-up: https://boyoapps-next-up.web.app/ — target `micro-next-up`
-- ti-pwen-ti-kwa: https://boyoapps-ti-pwen.web.app/ — target `micro-ti-pwen`
+- powerwave: https://powerwave.boyoapps.com/ (Firebase alias: https://boyoapps-powerwave.web.app/) — target `micro-powerwave`
+- duct-tape-protocol: https://ducttape.boyoapps.com/ (Firebase alias: https://boyoapps-duct-tape.web.app/) — target `micro-duct-tape`
+- next-up: https://nextup.boyoapps.com/ (Firebase alias: https://boyoapps-next-up.web.app/) — target `micro-next-up`
+- ti-pwen-ti-kwa: https://tipwentikwa.boyoapps.com/ (Firebase alias: https://boyoapps-ti-pwen.web.app/) — target `micro-ti-pwen`
 
 Each website has its own root page, French page, original assets, SEO canonical/alternates, sitemap, robots, support and actual privacy policy. PowerWave and Duct Tape have their verified publisher authorization file at their own root. NeXT Up and Ti Pwen have no current ad SDK; no app-ads.txt added. Ti Pwen is pre-release; no install CTA or claimed public online multiplayer service, and its pre-release policy must be updated before adding ad/analytics/online services.
 

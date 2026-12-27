@@ -1,28 +1,28 @@
 [
   {
     "slug": "powerwave",
-    "host": "boyoapps-powerwave.web.app",
+    "host": "powerwave.boyoapps.com",
     "target": "micro-powerwave",
     "package": "com.powerwave.app",
     "ads": true
   },
   {
     "slug": "duct-tape-protocol",
-    "host": "boyoapps-duct-tape.web.app",
+    "host": "ducttape.boyoapps.com",
     "target": "micro-duct-tape",
     "package": "com.boyoapps.ducttapeprotocol",
     "ads": true
   },
   {
     "slug": "next-up",
-    "host": "boyoapps-next-up.web.app",
+    "host": "nextup.boyoapps.com",
     "target": "micro-next-up",
     "package": "com.next.up",
     "ads": false
   },
   {
     "slug": "ti-pwen-ti-kwa",
-    "host": "boyoapps-ti-pwen.web.app",
+    "host": "tipwentikwa.boyoapps.com",
     "target": "micro-ti-pwen",
     "package": null,
     "ads": false

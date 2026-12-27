@@ -67,7 +67,7 @@ export default function RootLayout({
             contactPoint: {
               "@type": "ContactPoint",
               email: siteConfig.email,
-              url: `${siteConfig.url}/contact/`,
+              url: `${siteConfig.url}/en/contact/`,
               contactType: "sales",
             },
             sameAs: [
