@@ -1,0 +1,23 @@
+{
+  "projects": {
+    "default": "boyoapp"
+  },
+  "targets": {
+    "boyoapp": {
+      "hosting": {
+        "micro-powerwave": [
+          "boyoapps-powerwave"
+        ],
+        "micro-duct-tape": [
+          "boyoapps-duct-tape"
+        ],
+        "micro-next-up": [
+          "boyoapps-next-up"
+        ],
+        "micro-ti-pwen": [
+          "boyoapps-ti-pwen"
+        ]
+      }
+    }
+  }
+}

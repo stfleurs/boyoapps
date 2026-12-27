@@ -3,7 +3,7 @@ import { buildAlternates } from "@/lib/metadata";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
-import { products } from "@/lib/products";
+import { products, standaloneUrl } from "@/lib/products";
 import { AppIcon } from "@/components/AppIcon";
 import { getMigrationCopy, migrationCasePath } from "@/lib/migration";
 
@@ -94,8 +94,8 @@ export default async function Work({ params }: Props) {
               {p(`${product.slug}.shortDescription`)}
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
-              {product.externalOnly ? (
-                <a href={product.website} className="font-semibold text-accent underline underline-offset-4">{t("website")}</a>
+              {(product.externalOnly || product.standaloneWebsite) ? (
+                <a href={standaloneUrl(product, locale) ?? product.website} className="font-semibold text-accent underline underline-offset-4">{t("website")}</a>
               ) : (
                 <Link href={`/work/${product.slug}/`} className="font-semibold text-accent underline underline-offset-4">{t("viewDetails")}</Link>
               )}

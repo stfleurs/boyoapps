@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://boyoapps-next-up.web.app/sitemap.xml

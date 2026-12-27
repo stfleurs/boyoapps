@@ -3,11 +3,9 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import Script from "next/script";
 import Image from "next/image";
 import { CTA } from "@/components/CTA";
-import { products } from "@/lib/products";
-import { buildAlternates } from "@/lib/metadata";
+import { products, standaloneUrl } from "@/lib/products";
 
 const product = products.find((p) => p.slug === "next-up")!;
-const pathname = "/work/next-up/";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -21,11 +19,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: t("meta.title"),
     description: t("meta.description"),
-    ...buildAlternates(pathname, locale),
+    alternates: { canonical: standaloneUrl(product, locale), languages: { en: standaloneUrl(product, "en")!, fr: standaloneUrl(product, "fr")!, "x-default": standaloneUrl(product, "en")! } },
     openGraph: {
       title: t("og.title"),
       description: t("og.description"),
-      url: buildAlternates(pathname, locale).alternates.canonical,
+      url: standaloneUrl(product, locale),
       type: "article",
     },
     twitter: {
@@ -166,6 +164,7 @@ export default async function NextUpPage({ params }: Props) {
               {t("ctas.googlePlay")}
             </CTA>
           )}
+          {product.website && <CTA href={standaloneUrl(product, locale)!} variant="outline">{locale === "fr" ? "Site officiel" : "Official website"} ↗</CTA>}
           <CTA href="/contact/">{t("ctas.buildSimilar")}</CTA>
         </div>
       </div>

@@ -5,7 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { CTA } from "@/components/CTA";
 import { appDetails, type AppDetail, type AppDetailSlug } from "@/lib/app-details";
 import { buildPageMetadata, siteConfig } from "@/lib/metadata";
-import { products } from "@/lib/products";
+import { products, standaloneUrl } from "@/lib/products";
 
 type Props = { params: Promise<{ locale: string }> };
 type Locale = "en" | "fr";
@@ -19,12 +19,15 @@ function getDetail(slug: AppDetailSlug, locale: string) {
 export async function appDetailMetadata(slug: AppDetailSlug, { params }: Props): Promise<Metadata> {
   const { locale } = await params;
   setRequestLocale(locale);
-  const { copy, detail } = getDetail(slug, locale);
+  const { copy, detail, product } = getDetail(slug, locale);
   const metadata = buildPageMetadata(`/work/${slug}/`, locale, copy.title, copy.description);
   const shareImage = detail.art?.src ?? detail.icon;
+  const canonical = standaloneUrl(product, locale);
+  const alternates = canonical ? { canonical, languages: { en: standaloneUrl(product, "en")!, fr: standaloneUrl(product, "fr")!, "x-default": standaloneUrl(product, "en")! } } : metadata.alternates;
   return {
     ...metadata,
-    openGraph: { ...metadata.openGraph, images: [{ url: shareImage }] },
+    alternates,
+    openGraph: { ...metadata.openGraph, ...(canonical ? { url: canonical } : {}), images: [{ url: shareImage }] },
     twitter: { ...metadata.twitter, images: [shareImage] },
   };
 }
@@ -38,7 +41,7 @@ export async function AppDetailPage({ slug, params }: Props & { slug: AppDetailS
     ? { work: "Toutes nos applications", install: "Télécharger sur Google Play", website: "Site officiel", privacy: "Confidentialité", terms: "Conditions d’utilisation", support: "Contacter le support", features: "Découvrez les fonctionnalités", images: "Aperçu de l’application", artwork: "Illustration originale", faq: "Questions fréquentes", available: "Application Android" }
     : { work: "All our apps", install: "Get it on Google Play", website: "Official website", privacy: "Privacy information", terms: "Terms of use", support: "Contact support", features: "Explore the features", images: "See the app", artwork: "Original artwork", faq: "Frequently asked questions", available: "Android app" };
   const privacyUrl = detail.privacyLocal
-    ? `/${lang}/work/${slug}/privacy/`
+    ? (standaloneUrl(product, lang) ? new URL("privacy/", standaloneUrl(product, lang)).href : `/${lang}/work/${slug}/privacy/`)
     : detail.privacy;
   // Only published apps get a store URL in their structured data.
   const schema = product.status === "live" && product.googlePlay ? {
@@ -48,7 +51,7 @@ export async function AppDetailPage({ slug, params }: Props & { slug: AppDetailS
     "description": copy.description,
     "applicationCategory": detail.category,
     "operatingSystem": "Android",
-    "url": `${siteConfig.url}/${lang}/work/${slug}/`,
+    "url": standaloneUrl(product, lang) ?? `${siteConfig.url}/${lang}/work/${slug}/`,
     "installUrl": product.googlePlay,
     "image": `${siteConfig.url}${detail.icon}`,
     "publisher": { "@type": "Organization", "name": siteConfig.name },
@@ -74,7 +77,7 @@ export async function AppDetailPage({ slug, params }: Props & { slug: AppDetailS
               {product.status === "live" && product.googlePlay && (
                 <a data-store-link href={product.googlePlay} rel="noopener noreferrer" className="inline-flex min-h-12 items-center rounded-full bg-accent px-5 py-3 text-sm font-bold text-white hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-accent">{labels.install} ↗</a>
               )}
-              {product.website && <a href={product.website} rel="noopener noreferrer" className="inline-flex min-h-12 items-center rounded-full border border-border bg-white px-5 py-3 text-sm font-bold text-primary hover:border-accent hover:text-accent">{labels.website} ↗</a>}
+              {product.website && <a href={standaloneUrl(product, locale) ?? product.website} rel="noopener noreferrer" className="inline-flex min-h-12 items-center rounded-full border border-border bg-white px-5 py-3 text-sm font-bold text-primary hover:border-accent hover:text-accent">{labels.website} ↗</a>}
               <CTA href="/contact/" variant="outline">{labels.support}</CTA>
             </div>
           </div>
