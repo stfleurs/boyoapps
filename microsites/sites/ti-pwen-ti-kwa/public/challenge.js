@@ -10,11 +10,12 @@ function render(){
  const code=location.hash.slice(1).toUpperCase()
  const ok=valid(code)
  codeField.value=ok?code:''
- codeField.hidden=!ok;copyButton.hidden=!ok
+ codeField.hidden=!ok;copyButton.hidden=!ok;copyButton.style.display=ok?'':'none';copyButton.disabled=!ok
  status.textContent=ok?status.dataset.ready:status.dataset.invalid
  language.href=language.dataset.path+(ok?'#'+code:'')
 }
 copyButton.addEventListener('click',async()=>{
+ if(!valid(codeField.value))return
  codeField.focus();codeField.select()
  try{await navigator.clipboard.writeText(codeField.value);status.textContent=status.dataset.copied}
  catch{status.textContent=status.dataset.manual}
